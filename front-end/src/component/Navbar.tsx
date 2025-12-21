@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 import { usePathname } from "next/navigation";
-import { getNav, STRAPI_URL } from "../api";
+import { getNav, STRAPI_URL } from "../app/api";
 import { NavigationItem } from "@/type/nav";
 
 const NavBar = () => {
@@ -56,7 +56,12 @@ const NavBar = () => {
           { name: "About", path: "/about" },
           { name: "Contact Us", path: "/contact" },
         ];
-console.log("Logo URL:", navData?.logo?.url ? `${STRAPI_URL}${navData.logo.url}` : "/uploads/fallback.jpg");
+  console.log(
+    "Logo URL:",
+    navData?.logo?.url
+      ? `${STRAPI_URL}${navData.logo.url}`
+      : "/uploads/fallback.jpg"
+  );
 
   return (
     <nav className="w-full bg-white shadow-md z-50">
@@ -67,7 +72,7 @@ console.log("Logo URL:", navData?.logo?.url ? `${STRAPI_URL}${navData.logo.url}`
             src={
               navData?.logo?.url
                 ? `${STRAPI_URL}${navData.logo.url}`
-                : "/images/default-logo.jpg" 
+                : "/images/default-logo.jpg"
             }
             alt="logo"
             width={150}

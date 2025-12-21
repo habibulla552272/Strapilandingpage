@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { getFooter, STRAPI_URL } from "../api";
+import { getFooter, STRAPI_URL } from "../app/api";
 import { FooterData } from "@/type/footer";
 
 const Footer = () => {
@@ -37,7 +37,7 @@ const Footer = () => {
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 ">
           {/* Left Section - Logo and Description */}
-          {footer?.map((item,index) => (
+          {footer?.map((item, index) => (
             <div key={item.id}>
               {item?.logo ? (
                 <div className="md:col-span-1">

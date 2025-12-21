@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getHero, STRAPI_URL } from "../api";
+import { getHero, STRAPI_URL } from "../app/api";
 import { useEffect, useState } from "react";
-import { DataItem } from "../../type/hero";
+import { DataItem } from "../type/hero";
 
 export default function Hero() {
   const [heroData, setHeroData] = useState<DataItem[] | null>(null);
